@@ -1,7 +1,7 @@
 <h1 align="center">Owlboy for PlayStation Vita</h1>
 
 <p align="center">
-  <img src="docs/media/cover.png" alt="Owlboy for PlayStation Vita, an unofficial port in development" width="720">
+  <img src="docs/media/cover.png" alt="Owlboy title screen running on the port" width="720">
 </p>
 
 <p align="center">
@@ -18,6 +18,12 @@
 
 > [!IMPORTANT]
 > **There is nothing to download yet.** This page only presents the project. The source code is private for now, and there is no release date.
+
+<p align="center">
+  <img src="docs/media/jungle.png" alt="A jungle level" width="49%">
+  <img src="docs/media/temple.png" alt="The owl temple" width="49%">
+</p>
+<p align="center"><sub>Captured from the translated version running on a PC, the same code that is compiled for the Vita.</sub></p>
 
 ## 📊 Status
 
@@ -63,6 +69,6 @@ This project is built with the help of AI. The code is written with an AI coding
 
 ## 📜 Rights
 
-The text and cover image of this page are © 2026 Ivanderson Bordin, all rights reserved. No licence to copy, modify or redistribute them is granted.
+The text of this page is © 2026 Ivanderson Bordin, all rights reserved. No licence to copy, modify or redistribute it is granted.
 
-*Owlboy* and its trademarks belong to their owners. This project is unofficial and non-commercial, and is not affiliated with or endorsed by D-Pad Studio. The cover is original art and uses nothing from the game.
+*Owlboy* and its trademarks belong to their owners. This project is unofficial and non-commercial, and is not affiliated with or endorsed by D-Pad Studio. The screenshots, including the cover, show the game's own artwork and logo, which belong to D-Pad Studio.
