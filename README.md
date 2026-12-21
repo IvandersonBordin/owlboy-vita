@@ -44,7 +44,7 @@ It runs on a real PS Vita and has been played for sessions of 10 to 15 minutes a
 | Sound | ✅ Works; the sound files are read through a memory cache, with no late audio in the latest logs |
 | Controls | ✅ Mapped to the Vita, with the game's button hints redrawn in the Vita's style |
 | Stability | 🟡 After many area changes the game can run out of memory and close; the cause is being fixed |
-| Saving | ⚪ Not tested on the console yet |
+| Saving | ✅ Working on the console |
 
 ## 🎮 Controls
 

@@ -38,7 +38,7 @@ O jogo roda em um PS Vita de verdade e já foi jogado em sessões de 10 a 15 min
 | Som | ✅ Funcionando; os arquivos de som são lidos por um cache na memória, sem atrasos de áudio nos últimos registros |
 | Controles | ✅ Adaptados ao Vita, com as dicas de botões do jogo redesenhadas no padrão do Vita |
 | Estabilidade | 🟡 Depois de muitas trocas de área o jogo pode ficar sem memória e fechar; a causa está sendo corrigida |
-| Salvamento | ⚪ Ainda não testado no console |
+| Salvamento | ✅ Funcionando no console |
 
 ## 🎮 Controles
 
