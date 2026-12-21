@@ -25,19 +25,37 @@
 </p>
 <p align="center"><sub>Captured from the translated version running on a PC, the same code that is compiled for the Vita.</sub></p>
 
+<p align="center">
+  <img src="docs/media/vita-cliffs.png" alt="Flying between cliffs on a PS Vita, with L and R button hints" width="49%">
+  <img src="docs/media/vita-sky.png" alt="A sky island at dusk on a PS Vita" width="49%">
+</p>
+<p align="center"><sub>Screenshots taken on a real PS Vita. The green number in the corner is the frame counter of a console plugin, not part of the game.</sub></p>
+
 ## 📊 Status
 
-It starts and can be played on a real PS Vita. It is an early version, tested for a few minutes at a time.
+It runs on a real PS Vita and has been played for sessions of 10 to 15 minutes across several areas: the village, houses, the owl temple, caves, sky islands and night scenes.
 
 | Area | State |
 | --- | --- |
 | Title screen and menus | ✅ Working |
-| Gameplay | 🟡 First levels played on the console; the rest of the game is untested there |
-| Speed | 🟡 Mostly 36 to 50 FPS in the first level test; heavy scenes not measured yet |
-| Loading | 🟡 About 10 seconds for a level; being improved |
-| Sound | 🟡 Works, with occasional distortion under investigation |
-| Controls | 🟡 Working; the mapping of the shoulder buttons is being tested |
+| Graphics | ✅ Drawn at the game's own 2x scale and smoothly scaled to the Vita's 960x544 screen, so it looks like the PC version |
+| Speed | 🟡 60 FPS in most scenes; 31 to 50 FPS with heavy effects (waterfalls, fog, night). Being optimised |
+| Loading | ✅ 1 to 4 seconds when changing areas (it used to take up to 10) |
+| Sound | ✅ Works; the sound files are read through a memory cache, with no late audio in the latest logs |
+| Controls | ✅ Mapped to the Vita, with the game's button hints redrawn in the Vita's style |
+| Stability | 🟡 After many area changes the game can run out of memory and close; the cause is being fixed |
 | Saving | ⚪ Not tested on the console yet |
+
+## 🎮 Controls
+
+The port uses the game's own PlayStation layout. The Vita has no L2/R2 or L1/R1, so:
+
+| Vita | Takes the place of |
+| --- | --- |
+| L / R | L2 / R2 |
+| Touch the left / right half of the screen | L1 / R1 |
+
+The button hints in the game were redrawn pixel by pixel in the original style: **L** and **R** keys, a small touch screen for the touch actions, and **START** / **SELECT**.
 
 ## ⚙️ How it works
 
