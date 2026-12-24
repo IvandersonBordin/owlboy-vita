@@ -71,12 +71,24 @@ Abra a bolha do **Owlboy** na LiveArea e jogue. Esses arquivos contêm a sua có
 `owlboy.vpk` e copie a nova pasta `owlboy/` por cima da antiga, escolhendo "substituir": a pasta `user` (seus saves) é mantida. **Não**
 apague a pasta `owlboy/` antiga antes. Vale fazer uma cópia de segurança da pasta `user` antes de qualquer atualização.
 
-## ⚠️ Problemas conhecidos
+## ⚠️ Problemas conhecidos (ainda estamos trabalhando neles)
 
-- **Algumas cenas rodam abaixo de 60 FPS.** A área da lava fica em cerca de 45 FPS; alguns momentos mais pesados podem cair mais.
-- **É uma beta: salve com frequência.** Se o jogo travar, o progresso desde o último save se perde. Nos testes houve travamentos com clocks de
-  GPU mais altos; o jogo agora usa clocks menores e não travou com eles nos nossos testes até agora, mas foram testes curtos e sessões longas ainda estão sendo testadas.
-- Só o PS Vita (portátil) foi testado. O PS TV, não.
+- **Área da lava: cerca de 45 FPS.** A área de lava da segunda dungeon roda a cerca de 45 FPS em vez de 60. O efeito de calor (a imagem
+  tremendo sobre a lava) é o que mais pesa no chip gráfico do Vita. Mantivemos o efeito para o jogo ficar igual ao original, e seguimos
+  procurando um jeito de deixar mais rápido. Todo o resto que medimos roda a 60 FPS; alguns momentos bem cheios podem cair um pouco.
+- **O console pode desligar (crash da GPU).** Nos testes, o Vita às vezes desligou sozinho com um erro gráfico. Todos esses casos foram com
+  o clock gráfico mais alto; o jogo agora usa um menor (166 MHz) e não travou com ele nos nossos testes até agora, mas foram testes curtos.
+  Sessões longas ainda estão sendo testadas. **Salve com frequência.**
+- **Memória em sessões muito longas.** Antes das correções, uma sessão muito longa ficou sem memória. Não aconteceu mais, mas ainda não
+  confirmamos isso em muitas horas seguidas de jogo. Se o jogo fechar depois de muito tempo, mande o registro.
+- **Pausas curtas.** Trocar de área leva de 2 a 3 segundos e fica um pouco mais lento quanto mais tempo você joga; logo depois pode haver
+  uma travadinha curta (cerca de 0,2 s). Abrir o menu de pausa muitas vezes seguidas também pode dar uma travadinha.
+- **Um erro raro do jogo fecha o jogo** em vez de mostrar uma mensagem. O registro (`log.txt`) guarda o que aconteceu; mande para a gente.
+- **Ainda não foi jogado até o fim.** Muitas áreas foram testadas num Vita de verdade, mas não o jogo inteiro; as áreas finais são as menos
+  testadas.
+- Só o PS Vita (portátil) foi testado, não o PS TV. A versão **GOG** do jogo ainda não foi verificada com a ferramenta.
+- **Plugins de overclock** (por exemplo VitaGrafix ou os que mudam o clock) podem passar por cima dos clocks do jogo e aumentar a chance de
+  travar: desligue-os para o Owlboy.
 
 ## 🎮 Controles
 

@@ -96,12 +96,23 @@ The button hints in the game were redrawn pixel by pixel in the original style f
 | Saving | ✅ Working |
 | Whole game | 🟡 Not played to the end on the console yet |
 
-### Known issues
+### Known issues (we are still working on these)
 
-- **Some scenes run below 60 FPS.** The lava area runs at about 45 FPS; a few busy moments can dip lower.
-- **This is a beta: save often.** If the game crashes, progress since the last save is lost. Crashes were seen in testing at higher GPU
-  clocks; the game now uses lower ones and has not crashed at them in our tests so far, but those were short, and long sessions are still being tested.
-- Only the PS Vita (handheld) has been tested. The PS TV has not.
+- **Lava area: about 45 FPS.** The lava area of the second dungeon runs at about 45 FPS instead of 60. The heat-shimmer effect over the
+  lava is what costs the most on the Vita's graphics chip. We kept it so the game looks like the original, and we are still looking for a
+  way to make it faster. Everything else we measured runs at 60 FPS; a few very busy moments can dip a little.
+- **The console may turn off (GPU crash).** In testing, the Vita sometimes shut down by itself with a graphics error. All of those came at a
+  higher graphics clock; the game now uses a lower one (166 MHz) and has not crashed at it in our tests so far, but those tests were short.
+  Long sessions are still being tested. **Save often.**
+- **Memory in very long sessions.** Before the fixes, one very long session ran out of memory. It has not happened since, but we have not yet
+  confirmed it over many hours of play. If the game closes after a long time, please send the log.
+- **Short pauses.** Moving to a new area takes 2-3 seconds and gets a little slower the longer you play; right after it, there can be a
+  short hitch (about 0.2 s). Opening the pause menu many times in a row can also hitch briefly.
+- **A rare game error closes the game** instead of showing a message. The log (`log.txt`) then holds what happened; please send it.
+- **Not played to the end yet.** Many areas were tested on a real Vita, but not the whole game; the later areas are the least tested.
+- Only the PS Vita (handheld) has been tested, not the PS TV. The **GOG** edition of the game has not been verified with the builder.
+- **Overclock plugins** (for example VitaGrafix or clock changers) can override the game's clocks and make crashes more likely: turn them
+  off for Owlboy.
 
 ## ⚙️ How it works
 
