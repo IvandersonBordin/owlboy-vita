@@ -140,6 +140,11 @@ S = {
                       "\u2022 Python, Tcl/Tk, PyInstaller e Ninja\n"
                       "\u2022 a skill vita-port (yannis100)\n\n"
                       "Lista completa com as licenças: THIRD_PARTY_NOTICES.md no projeto do GitHub."},
+    "report_btn": {"en": "Report a problem", "pt": "Relatar um problema"},
+    "report_hint": {"en": "To report it, open \u201cReport a problem\u201d (a free GitHub account is needed) and attach the log of the step that failed. "
+                          "Before attaching, replace your user name and folder names in it with XXX if you do not want them public.",
+                    "pt": "Para relatar, abra \u201cRelatar um problema\u201d (precisa de uma conta grátis no GitHub) e anexe o registro da etapa que falhou. "
+                          "Antes de anexar, troque o seu nome de usuário e os nomes de pastas por XXX se não quiser que fiquem públicos."},
     "lang_btn": {"en": "Idioma: Português", "pt": "Language: English"},
     "done_title": {"en": "Done! Your Vita game is ready.", "pt": "Pronto! Seu jogo para o Vita está pronto."},
     "done_folder": {"en": "Saved in: {path}", "pt": "Salvo em: {path}"},

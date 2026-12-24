@@ -89,12 +89,28 @@ Os ícones de botões do jogo foram redesenhados pixel a pixel no estilo origina
 
 ## 🐞 Relatar problemas
 
-Se o jogo travar, fechar sozinho, o som ficar estranho, algo não funcionar como no original, ou a ferramenta der erro no seu computador:
+Se o jogo travar, fechar sozinho, o som ficar estranho, algo não funcionar como no original, ou a ferramenta der erro no seu computador,
+conte para a gente. Cada relato ajuda a deixar o port melhor para todo mundo.
 
-1. Abra uma nova issue com o modelo **[Bug report](../../issues/new/choose)**. Pode escrever em português ou inglês.
-2. Conte o que aconteceu, em que parte do jogo e como fazer acontecer de novo.
-3. Anexe `ux0:data/owlboy/log.txt` e `log-old.txt` (copie com o VitaShell) e, se puder, uma foto da tela (PS + Start).
-   Se o erro foi na ferramenta, anexe o registro que ela mostra.
+**1. Crie uma conta no GitHub** (é grátis): [github.com/signup](https://github.com/signup). Só precisa fazer isso uma vez.
+
+**2. Pegue o registro do jogo no Vita** (se o problema foi no jogo):
+1. Abra o **VitaShell** no Vita.
+2. Aperte **SELECT** para ligar o FTP (aparece um endereço como `ftp://192.168.x.x:1337`) ou ligue o cabo USB e escolha **USB** no menu do VitaShell.
+3. No computador, entre em `ux0:/data/owlboy/` e copie os arquivos **`log.txt`** (a última sessão) e **`log-old.txt`** (a sessão anterior).
+   Se o jogo fechou sozinho, copie os registros antes de abrir o jogo de novo.
+4. Se puder, tire uma foto da tela no momento do problema (**PS + Start**; as fotos ficam no aplicativo Fotos do Vita).
+
+**3. Se o erro foi na ferramenta (builder):** na tela de erro, clique em **"Abrir os registros"** e pegue o arquivo da etapa que falhou.
+Antes de anexar, abra o arquivo num editor de texto e troque o seu **nome de usuário** e nomes de pastas pessoais por `XXX`, se não quiser
+que fiquem públicos. Na mesma tela, o botão **"Relatar um problema"** abre a página de relato.
+
+**4. Abra o relato:** vá em **[Relatar um erro](../../issues/new/choose)**, escolha **"Bug report / Relatar um erro"** e preencha:
+o que aconteceu, onde (área do jogo ou etapa da ferramenta), o que você estava fazendo e se acontece sempre. Arraste os arquivos e as fotos
+para a caixa de texto para anexar. Pode escrever em português ou inglês.
+
+**Antes de enviar**, dê uma olhada se alguém já relatou o mesmo problema na lista de [issues](../../issues). Se sim, comente lá com o que
+você viu. Nunca coloque senhas, e-mail ou dados pessoais no relato: tudo ali fica público.
 
 Lemos todos os relatos e corrigimos o que der o mais rápido possível.
 

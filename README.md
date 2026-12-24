@@ -112,12 +112,28 @@ The button hints in the game were redrawn pixel by pixel in the original style f
 
 ## 🐞 Reporting bugs
 
-If the game crashes, freezes, sounds wrong, or something does not behave like the original, or the builder fails on your computer:
+If the game crashes, freezes, sounds wrong, or something does not behave like the original, or the builder fails on your computer, please
+tell us. Every report helps make the port better for everyone.
 
-1. Open a new issue with the **[Bug report](../../issues/new/choose)** template. English or Portuguese are both fine.
-2. Say what happened, where in the game, and how to make it happen again.
-3. Attach `ux0:data/owlboy/log.txt` and `log-old.txt` (copy them with VitaShell) and, if you can, a screenshot (PS + Start).
-   If the builder failed, attach the log it shows instead.
+**1. Create a GitHub account** (free): [github.com/signup](https://github.com/signup). You only need to do this once.
+
+**2. Get the game's log from the Vita** (if the problem was in the game):
+1. Open **VitaShell** on the Vita.
+2. Press **SELECT** to start FTP (it shows an address like `ftp://192.168.x.x:1337`), or plug in the USB cable and choose **USB** in VitaShell's menu.
+3. On the computer, go to `ux0:/data/owlboy/` and copy **`log.txt`** (the last session) and **`log-old.txt`** (the session before).
+   If the game closed by itself, copy the logs before starting the game again.
+4. If you can, take a screenshot when the problem shows (**PS + Start**; they are in the Vita's Photos app).
+
+**3. If the builder failed:** on its error screen, click **"Open the logs"** and take the file of the step that failed. Before attaching it,
+open it in a text editor and replace your **user name** and personal folder names with `XXX` if you do not want them public. The
+**"Report a problem"** button on the same screen opens the report page.
+
+**4. Open the report:** go to **[Report a bug](../../issues/new/choose)**, choose **"Bug report / Relatar um erro"** and fill it in: what
+happened, where (area of the game or builder step), what you were doing and whether it always happens. Drag the files and screenshots
+into the text box to attach them. English or Portuguese are both fine.
+
+**Before sending**, check the [issues](../../issues) list in case someone already reported the same problem; if so, add what you saw there.
+Never put passwords, e-mail addresses or other personal data in a report: everything there is public.
 
 We read every report and fix what we can as soon as possible.
 

@@ -4,7 +4,7 @@ import os, pathlib, subprocess, sys, threading, time, webbrowser
 import tkinter as tk
 from tkinter import filedialog, font as tkfont, messagebox, ttk
 
-from . import core, strings
+from . import pins, core, strings
 from .strings import S, t
 
 BG, PANEL, INK = "#101820", "#1c2a38", "#0a1016"
@@ -376,7 +376,9 @@ class App:
         r = tk.Frame(f, bg=BG)
         r.pack(pady=4)
         Btn(r, t("open_logs"), lambda: open_folder(core.default_cache() / "logs"), self.fonts["big"], pad=(14, 6)).pack(side="left", padx=6)
+        Btn(r, t("report_btn"), lambda: webbrowser.open(pins.ISSUES), self.fonts["big"], pad=(14, 6)).pack(side="left", padx=6)
         Btn(r, t("again"), self.main_screen, self.fonts["big"], pad=(14, 6), primary=True).pack(side="left", padx=6)
+        self.L(f, t("report_hint"), "dim", wraplength=740).pack(fill="x", pady=(6, 0))
 
 
 def main():

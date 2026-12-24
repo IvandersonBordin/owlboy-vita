@@ -88,6 +88,8 @@ NINJA = {
 }
 # Our own release archives (made by tools/release_kit.sh from a clean commit; the release tag must be v0.1.0-beta, see docs/builder.md). To test
 # with local files pass --kit and --pctools. Redo these pins whenever the kit or pctools are rebuilt or the tag changes.
+# Where players report problems (the builder's error screen opens it).
+ISSUES = "https://github.com/IvandersonBordin/owlboy-vita/issues/new/choose"
 KIT = ("https://github.com/IvandersonBordin/owlboy-vita/releases/download/v0.1.0-beta/owlboy-vita-kit.tar.xz",
        "ab72fe970e9941807c5ecd3b1b439b0e00f8dd5e477d00fb23b6b0a54832cfad", 1897244)
 PCTOOLS = ("https://github.com/IvandersonBordin/owlboy-vita/releases/download/v0.1.0-beta/owlboy-vita-pctools.tar.xz",
