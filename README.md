@@ -103,7 +103,8 @@ The button hints in the game were redrawn pixel by pixel in the original style f
   way to make it faster. Everything else we measured runs at 60 FPS; a few very busy moments can dip a little.
 - **The console may turn off (GPU crash).** In testing, the Vita sometimes shut down by itself with a graphics error. All of those came at a
   higher graphics clock; the game now uses a lower one (166 MHz) and has not crashed at it in our tests so far, but those tests were short.
-  Long sessions are still being tested. **Save often.**
+  Long sessions are still being tested. **Save often.** It may also be a problem of our test console only: it has only been seen on the one
+  PS Vita we test on, and that same console has had graphics crashes in official games too. If it happens on yours, please report it.
 - **Memory in very long sessions.** Before the fixes, one very long session ran out of memory. It has not happened since, but we have not yet
   confirmed it over many hours of play. If the game closes after a long time, please send the log.
 - **Short pauses.** Moving to a new area takes 2-3 seconds and gets a little slower the longer you play; right after it, there can be a

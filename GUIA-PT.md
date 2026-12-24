@@ -78,7 +78,8 @@ apague a pasta `owlboy/` antiga antes. Vale fazer uma cópia de segurança da pa
   procurando um jeito de deixar mais rápido. Todo o resto que medimos roda a 60 FPS; alguns momentos bem cheios podem cair um pouco.
 - **O console pode desligar (crash da GPU).** Nos testes, o Vita às vezes desligou sozinho com um erro gráfico. Todos esses casos foram com
   o clock gráfico mais alto; o jogo agora usa um menor (166 MHz) e não travou com ele nos nossos testes até agora, mas foram testes curtos.
-  Sessões longas ainda estão sendo testadas. **Salve com frequência.**
+  Sessões longas ainda estão sendo testadas. **Salve com frequência.** Também pode ser um problema só do nosso console de testes: só foi
+  visto no PS Vita em que testamos, e esse mesmo console já teve crash gráfico em jogos oficiais. Se acontecer no seu, relate para a gente.
 - **Memória em sessões muito longas.** Antes das correções, uma sessão muito longa ficou sem memória. Não aconteceu mais, mas ainda não
   confirmamos isso em muitas horas seguidas de jogo. Se o jogo fechar depois de muito tempo, mande o registro.
 - **Pausas curtas.** Trocar de área leva de 2 a 3 segundos e fica um pouco mais lento quanto mais tempo você joga; logo depois pode haver
