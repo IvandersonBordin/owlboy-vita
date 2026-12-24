@@ -35,6 +35,10 @@ AI-generated contributions). Please report problems with this port here, not to 
 
 - **VitaSDK** toolchain and **SDL2** (zlib licence), from the VitaSDK autobuilds and packages.
 - **.NET runtime**, Microsoft, MIT licence. **Ninja**, Apache 2.0 licence.
+- For the Windows edition of the game only, the reference libraries its program has merged in or leaves out: the **Mono** class libraries
+  (MIT licence) from **MonoKickstart** (Ethan Lee), **SharpFont** (Robert Rouhani, MIT licence), **K4os.Compression.LZ4** (Milosz Krajewski,
+  MIT licence) and **System.Memory** (.NET Foundation, MIT licence) from NuGet. They are read by the decompiler only; nothing of them goes
+  into the Vita program.
 
 ## PC tools of this project and what they use
 
@@ -42,6 +46,7 @@ AI-generated contributions). Please report problems with this port here, not to 
 - **Roslyn** (Microsoft.CodeAnalysis), MIT licence, used by `src/cs2cpp`.
 - **K4os.Compression.LZ4**, Milosz Krajewski, MIT licence, used by `src/pack`.
 - **PyInstaller** bootloader (GPL version 2 with an exception for bundled programs), used to package the builder.
+- **Python** (PSF licence) and **Tcl/Tk** (BSD-style licence), packaged inside the builder program.
 
 ## The game
 

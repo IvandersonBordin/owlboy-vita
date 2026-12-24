@@ -176,7 +176,11 @@ by Anthropic). Ivanderson Bordin directs the work, decides what to build and tes
 - **ladxhd-vita** by Maximilian Vogt: the translator and the runtime start from it.
 - **[vitaGL](https://github.com/Rinnegatamante/vitaGL)** and **vitaShaRK** by Rinnegatamante.
 - **[FNA](https://fna-xna.github.io)**, **FNA3D**, **FAudio** and **Theorafile** by Ethan Lee and contributors.
-- **[VitaSDK](https://vitasdk.org)** and the PS Vita homebrew community.
+- **MojoShader** by Ryan C. Gordon, and **MonoKickstart** by Ethan Lee.
+- **[VitaSDK](https://vitasdk.org)**, **SDL2**, **HENkaku**, **Ensō**, **VitaShell** and the PS Vita homebrew community.
+- The **Boehm-Demers-Weiser** garbage collector, **ILSpy** (ICSharpCode.Decompiler), **Roslyn** and **.NET**, **Mono**, **SharpFont**,
+  **K4os.Compression.LZ4**, the **Xiph.Org** codecs, **FreeType**, **Python**, **PyInstaller** and **Ninja**.
+- The **vita-port** skill by yannis100.
 - The full list, with licences, is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## 📜 Licence

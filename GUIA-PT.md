@@ -104,7 +104,11 @@ Lemos todos os relatos e corrigimos o que der o mais rápido possível.
 - **ladxhd-vita**, de Maximilian Vogt: o tradutor e o runtime partem dele.
 - **vitaGL** e **vitaShaRK**, de Rinnegatamante.
 - **FNA**, **FNA3D**, **FAudio** e **Theorafile**, de Ethan Lee e colaboradores.
-- **VitaSDK** e a comunidade de homebrew do PS Vita.
+- **MojoShader**, de Ryan C. Gordon, e **MonoKickstart**, de Ethan Lee.
+- **VitaSDK**, **SDL2**, **HENkaku**, **Ensō**, **VitaShell** e a comunidade de homebrew do PS Vita.
+- O coletor de memória **Boehm-Demers-Weiser**, **ILSpy** (ICSharpCode.Decompiler), **Roslyn** e **.NET**, **Mono**, **SharpFont**,
+  **K4os.Compression.LZ4**, os codecs da **Xiph.Org**, **FreeType**, **Python**, **PyInstaller** e **Ninja**.
+- A skill **vita-port**, de yannis100.
 - A lista completa, com as licenças, está em [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Feito com ajuda de IA ([Claude Code](https://claude.com/claude-code), da Anthropic). Ivanderson Bordin dirige o trabalho e testa cada versão

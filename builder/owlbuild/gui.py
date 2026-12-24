@@ -189,6 +189,7 @@ class App:
         top = tk.Frame(f, bg=BG)
         top.pack(fill="x")
         Btn(top, t("lang_btn"), self.toggle_lang, self.fonts["norm"], pad=(8, 2)).pack(side="right")
+        Btn(top, t("credits_btn"), self.show_credits, self.fonts["norm"], pad=(8, 2)).pack(side="left")
         self.header(f)
         wl = 740
         self.L(f, t("intro"), wraplength=wl).pack(fill="x", pady=(2, 8))
@@ -214,6 +215,14 @@ class App:
         self.L(f, t("first_time"), "dim", wraplength=wl).pack(fill="x")
         self.build_btn = Btn(f, t("build_btn"), self.start, self.fonts["h1"], width=26, pad=(20, 10), primary=True)
         self.build_btn.pack(pady=14)
+
+    def show_credits(self):
+        w = tk.Toplevel(self.root, bg=BG, padx=20, pady=14)
+        w.title(t("credits_title"))
+        w.transient(self.root)
+        self.L(w, t("credits_title"), "head").pack(fill="x")
+        self.L(w, t("credits"), wraplength=680).pack(fill="x", pady=(6, 10))
+        Btn(w, "OK", w.destroy, self.fonts["big"], pad=(16, 4)).pack()
 
     def pick_game(self):
         d = filedialog.askdirectory(title=t("pick_game_title"), mustexist=True)

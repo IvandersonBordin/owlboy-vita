@@ -114,6 +114,32 @@ S = {
     "stages": {"en": ["Check the game", "Tools", "Read the game", "Translate", "Compile (the longest)", "Link and pack", "Data folder"],
                "pt": ["Verificar o jogo", "Ferramentas", "Ler o jogo", "Traduzir", "Compilar (a mais longa)", "Ligar e empacotar", "Pasta de dados"]},
     "cancel": {"en": "Cancel", "pt": "Cancelar"},
+    "credits_btn": {"en": "Credits", "pt": "Créditos"},
+    "credits_title": {"en": "Credits", "pt": "Créditos"},
+    "credits": {"en": "Port by Ivanderson Bordin, made with the help of AI.\n\n"
+                      "Owlboy is by D-Pad Studio: if you like it, support them by buying it.\n\n"
+                      "Built on the work of:\n"
+                      "\u2022 ladxhd-vita (Maximilian Vogt): the translator and the runtime start from it\n"
+                      "\u2022 vitaGL and vitaShaRK (Rinnegatamante)\n"
+                      "\u2022 FNA, FNA3D, FAudio, Theorafile and MonoKickstart (Ethan Lee and contributors); MojoShader (Ryan C. Gordon)\n"
+                      "\u2022 VitaSDK, SDL2, HENkaku, Ens\u014d, VitaShell and the PS Vita homebrew community\n"
+                      "\u2022 Boehm-Demers-Weiser garbage collector; libogg, libvorbis and libtheora (Xiph.Org); zlib, libpng, bzip2, FreeType, math-neon\n"
+                      "\u2022 ILSpy (ICSharpCode.Decompiler), Roslyn and .NET (.NET Foundation and Microsoft); Mono; SharpFont; K4os.Compression.LZ4 (Milosz Krajewski)\n"
+                      "\u2022 Python, Tcl/Tk, PyInstaller and Ninja\n"
+                      "\u2022 the vita-port skill (yannis100)\n\n"
+                      "Full list with licences: THIRD_PARTY_NOTICES.md in the project on GitHub.",
+                "pt": "Port de Ivanderson Bordin, feito com ajuda de IA.\n\n"
+                      "Owlboy é da D-Pad Studio: se você gosta do jogo, apoie comprando.\n\n"
+                      "Feito sobre o trabalho de:\n"
+                      "\u2022 ladxhd-vita (Maximilian Vogt): o tradutor e o runtime partem dele\n"
+                      "\u2022 vitaGL e vitaShaRK (Rinnegatamante)\n"
+                      "\u2022 FNA, FNA3D, FAudio, Theorafile e MonoKickstart (Ethan Lee e colaboradores); MojoShader (Ryan C. Gordon)\n"
+                      "\u2022 VitaSDK, SDL2, HENkaku, Ens\u014d, VitaShell e a comunidade de homebrew do PS Vita\n"
+                      "\u2022 coletor de memória Boehm-Demers-Weiser; libogg, libvorbis e libtheora (Xiph.Org); zlib, libpng, bzip2, FreeType, math-neon\n"
+                      "\u2022 ILSpy (ICSharpCode.Decompiler), Roslyn e .NET (.NET Foundation e Microsoft); Mono; SharpFont; K4os.Compression.LZ4 (Milosz Krajewski)\n"
+                      "\u2022 Python, Tcl/Tk, PyInstaller e Ninja\n"
+                      "\u2022 a skill vita-port (yannis100)\n\n"
+                      "Lista completa com as licenças: THIRD_PARTY_NOTICES.md no projeto do GitHub."},
     "lang_btn": {"en": "Idioma: Português", "pt": "Language: English"},
     "done_title": {"en": "Done! Your Vita game is ready.", "pt": "Pronto! Seu jogo para o Vita está pronto."},
     "done_folder": {"en": "Saved in: {path}", "pt": "Salvo em: {path}"},

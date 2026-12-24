@@ -2,7 +2,7 @@
 translate the game on this machine, compile the result for the Vita, make owlboy.vpk and the data folder. Standard library only; the same code
 runs on Linux and Windows (no bash, no symlinks needed, no Pillow)."""
 import contextlib, hashlib, io, multiprocessing, os, pathlib, platform, re, runpy, shlex, shutil, subprocess, sys, tarfile, threading, time
-import urllib.request, zipfile
+import ssl, urllib.request, zipfile
 
 from . import art, pins
 from .strings import INSTALL, t
@@ -254,6 +254,32 @@ def split_merged(src, dec):
 
 # ---- the builder --------------------------------------------------------------------------------------------------------------------
 
+# Certificates for HTTPS. The packaged program carries its own OpenSSL, which looks for them where the build machine (Ubuntu) keeps them;
+# other Linux systems keep them elsewhere (Arch/Manjaro, Fedora, openSUSE...). Windows and macOS load the system store. Verification stays on.
+_CA_FILES = ["/etc/ssl/certs/ca-certificates.crt", "/etc/pki/tls/certs/ca-bundle.crt", "/etc/ssl/ca-bundle.pem", "/etc/ssl/cert.pem",
+             "/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem", "/usr/local/share/certs/ca-root-nss.crt", "/etc/certs/ca-certificates.crt"]
+_TLS = None
+
+
+def tls_context():
+    global _TLS
+    if _TLS is None:
+        ctx = ssl.create_default_context()
+        if not ctx.cert_store_stats().get("x509_ca"):
+            for f in _CA_FILES:
+                if os.path.isfile(f):
+                    try:
+                        ctx.load_verify_locations(cafile=f)
+                    except (OSError, ssl.SSLError):
+                        continue
+                    if ctx.cert_store_stats().get("x509_ca"):
+                        break
+            if not ctx.cert_store_stats().get("x509_ca") and os.path.isdir("/etc/ssl/certs"):
+                ctx.load_verify_locations(capath="/etc/ssl/certs")   # hashed folder: loaded on demand, not counted above
+        _TLS = ctx
+    return _TLS
+
+
 class Builder:
     """cb(event, **data) gets: status(text), progress(value 0..1), log(line). Safe to call from a worker thread."""
 
@@ -308,7 +334,7 @@ class Builder:
             self.check_cancel()
             try:
                 req = urllib.request.Request(url, headers={"User-Agent": "OwlboyVitaBuilder"})
-                with urllib.request.urlopen(req, timeout=60) as r, open(part, "wb") as f:
+                with urllib.request.urlopen(req, timeout=60, context=tls_context()) as r, open(part, "wb") as f:
                     if not r.geturl().lower().startswith("https://"):   # a redirect to plain http: refuse (TLS only)
                         raise OSError("redirected to a connection without TLS: " + r.geturl().split("?")[0])
                     total = int(r.headers.get("Content-Length") or size or 1)
