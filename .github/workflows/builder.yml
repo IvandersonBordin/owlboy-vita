@@ -1,0 +1,72 @@
+# Builds the double-click builder (OwlboyVitaBuilder) for Windows and Linux. It contains only this repository's code; it needs no game
+# files and bundles no toolchain (the program downloads the pinned public tools when run). Runs on a tag push (v*) and attaches both
+# files to the release; also runnable by hand (workflow_dispatch).
+# Note: the program also needs the release archives (owlboy-vita-kit.tar.xz, owlboy-vita-pctools.tar.xz): fill pins.KIT and pins.PCTOOLS
+# (url, sha256, size) in builder/owlbuild/pins.py before the tag.
+name: builder
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: read   # the build jobs only read; the release job below asks for write
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "3.12"}
+      - run: python -m pip install --require-hashes -r builder/requirements-build.txt
+      - run: python -c "import tkinter"
+      - name: Build
+        shell: pwsh
+        working-directory: builder
+        run: python -m PyInstaller --noconfirm owlboybuilder.spec
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory dist/pkg | Out-Null
+          Copy-Item builder/dist/OwlboyVitaBuilder.exe dist/pkg/
+          "1. Double-click OwlboyVitaBuilder.exe.`r`nIf Windows says 'protected your PC', click 'More info' then 'Run anyway' (the program is not code-signed).`r`n2. Follow the three steps in the window.`r`n`r`nPortugues: de dois cliques em OwlboyVitaBuilder.exe. Se o Windows avisar 'protegeu seu computador', clique em 'Mais informacoes' e 'Executar assim mesmo'. Siga os tres passos da janela." | Set-Content dist/pkg/READ-ME-FIRST.txt
+          Compress-Archive -Path dist/pkg/* -DestinationPath OwlboyVitaBuilder-WINDOWS.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: {name: OwlboyVitaBuilder-WINDOWS, path: OwlboyVitaBuilder-WINDOWS.zip}
+  linux:
+    runs-on: ubuntu-22.04   # old glibc so the binary runs on most distributions
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update && sudo apt-get install -y python3-tk tk
+      - run: python -m pip install --require-hashes -r builder/requirements-build.txt
+      - run: python -c "import tkinter"
+      - name: Build
+        working-directory: builder
+        run: python -m PyInstaller --noconfirm owlboybuilder.spec
+      - name: Package
+        run: |
+          mkdir -p pkg && cp builder/dist/OwlboyVitaBuilder pkg/ && chmod +x pkg/OwlboyVitaBuilder
+          printf '1. Extract this archive.\n2. Double-click OwlboyVitaBuilder (or run ./OwlboyVitaBuilder in a terminal).\n   If the file manager asks, choose "Run". If nothing happens: chmod +x OwlboyVitaBuilder\n3. Follow the three steps in the window.\n\nPortugues: extraia o arquivo, de dois cliques em OwlboyVitaBuilder (ou rode ./OwlboyVitaBuilder no terminal) e siga os tres passos da janela.\n' > pkg/READ-ME-FIRST.txt
+          tar -czf OwlboyVitaBuilder-LINUX.tar.gz -C pkg .
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: {name: OwlboyVitaBuilder-LINUX, path: OwlboyVitaBuilder-LINUX.tar.gz}
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [windows, linux]
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: {path: files, merge-multiple: true}
+      - name: Attach to the release (GitHub's own CLI, no third-party action)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          cd files && sha256sum OwlboyVitaBuilder-* > SHA256SUMS.txt
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1 || gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "$TAG" --notes "Builder for Windows and Linux. Check the download against SHA256SUMS.txt."
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber OwlboyVitaBuilder-* SHA256SUMS.txt

@@ -1,0 +1,8 @@
+# Names allowed in our own code although the game source has them too (they are removed from a line before it is checked).
+# Each entry is a name or a trivial condition, not a statement; add one only after reading the line it lets through.
+# XNA public API (Microsoft.Xna.Framework.Graphics): the current display mode.
+GraphicsAdapter.DefaultAdapter.CurrentDisplayMode
+# Field and enum value of GameScreen, compared as any caller does.
+ScreenState != ScreenState.Hidden
+# .NET public API: splitting a string without empty parts.
+StringSplitOptions.RemoveEmptyEntries

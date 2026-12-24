@@ -1,0 +1,111 @@
+# Owlboy para PS Vita — guia em português
+
+<p align="center"><img src="docs/media/cover.png" alt="Tela de título do Owlboy rodando no port" width="720"></p>
+
+Um port nativo e não oficial do *Owlboy* para o PS Vita. O código C# do jogo é traduzido para C++ e compilado para o console: não é emulador.
+
+> **Beta.** Roda a 60 FPS na maior parte das cenas e já foi jogado num PS Vita de verdade em muitas áreas, mas o jogo inteiro ainda não foi
+> testado até o fim. Se algo der errado, [conte pra gente](#-relatar-problemas) (em português ou inglês).
+
+<p align="center">
+  <img src="docs/media/vita-cliffs.png" alt="Voando entre penhascos num PS Vita" width="49%">
+  <img src="docs/media/vita-sky.png" alt="Uma ilha no céu ao entardecer num PS Vita" width="49%">
+</p>
+<p align="center"><sub>Fotos tiradas num PS Vita de verdade. O número verde no canto é o contador de quadros de um plugin do console, não faz parte do jogo.</sub></p>
+
+## 📊 Situação
+
+| Parte | Estado |
+| --- | --- |
+| Gráficos | ✅ Desenhado na escala 2x do jogo e reduzido com suavidade para a tela 960x544, como na versão de PC |
+| Velocidade | ✅ 60 FPS na maior parte das cenas, inclusive água, neblina e noite |
+| Carregamento | ✅ De 1 a 4 segundos ao trocar de área |
+| Som | ✅ Funcionando |
+| Saves | ✅ Funcionando |
+| Jogo inteiro | 🟡 Ainda não foi jogado até o fim no console |
+
+## 🚀 Como montar
+
+Você precisa da **sua própria cópia do Owlboy da Steam** e de um PS Vita com **HENkaku/Ensō**, VitaShell e o **libshacccg.suprx** extraído.
+Nada do jogo é distribuído aqui: você monta a versão do Vita no seu computador, com um clique.
+
+### Antes de começar
+
+- **Arquivos do jogo.** A ferramenta aceita a versão **Steam** do Owlboy, tanto os arquivos de **Linux** quanto os de **Windows** (qualquer
+  um dos dois serve em qualquer computador; os de Windows dão o mesmo programa). Se os seus arquivos forem diferentes, ela para no primeiro
+  passo e mostra quais são diferentes; nada é montado. A versão **GOG** ainda **não foi verificada**: pode ser recusada. Relatos são bem-vindos.
+- **Espaço no cartão de memória.** Uns **0,6 GB** no Vita: a pasta de dados do jogo tem uns 510 MB e o `owlboy.vpk` instalado, uns 22 MB.
+  O arquivo VPK pode ser apagado depois de instalar. No computador, precisa de uns 4 GB livres durante a montagem.
+- **libshacccg.suprx** é o compilador de shaders da Sony, que não podemos distribuir. Muitos jogos homebrew precisam dele, então você talvez já
+  o tenha em `ur0:data/libshacccg.suprx`. Se não, os guias de homebrew do PS Vita em [vita.hacks.guide](https://vita.hacks.guide) explicam
+  como extraí-lo do seu próprio console.
+- **Plugins de overclock.** O jogo ajusta os próprios clocks (CPU 444 MHz, GPU 166 MHz). Plugins de overclock podem sobrescrevê-los e
+  causar travamentos; se o jogo travar, desligue-os para o Owlboy.
+
+### 1. Monte a versão do Vita
+
+Baixe a ferramenta para o seu computador na **[versão mais recente](../../releases/latest)**:
+
+| Seu computador | Baixe | Depois |
+| --- | --- | --- |
+| 🪟 **Windows** 10/11 (64 bits) | `OwlboyVitaBuilder-WINDOWS.zip` | extraia e dê dois cliques em `OwlboyVitaBuilder.exe` |
+| 🐧 **Linux** (64 bits) | `OwlboyVitaBuilder-LINUX.tar.gz` | extraia e dê dois cliques (ou rode) `OwlboyVitaBuilder` |
+
+Abre uma janela em português com três passos: **escolha a pasta do seu Owlboy**, escolha onde salvar o resultado e clique em
+**Montar meu jogo de Vita**.
+
+> O Windows pode dizer que "protegeu o computador", porque o programa não tem assinatura digital: clique em **Mais informações** e depois
+> em **Executar assim mesmo**. A primeira montagem leva de 20 a 60 minutos, baixa uns 140 MB de ferramentas gratuitas e precisa de uns
+> 4 GB livres no disco.
+
+### 2. Instale no Vita
+
+No fim, a ferramenta abre uma pasta com duas coisas:
+
+1. **`owlboy.vpk`**: copie para o Vita e instale com o VitaShell (abra o arquivo e aperte ✕).
+2. **`owlboy/`**: copie a pasta inteira para `ux0:data/`.
+
+Abra a bolha do **Owlboy** na LiveArea e jogue. Esses arquivos contêm a sua cópia do jogo: não compartilhe.
+
+**Saves.** Ficam em `ux0:data/owlboy/user`, nunca nos arquivos que a ferramenta gera. Para atualizar para uma versão nova, instale o novo
+`owlboy.vpk` e copie a nova pasta `owlboy/` por cima da antiga, escolhendo "substituir": a pasta `user` (seus saves) é mantida. **Não**
+apague a pasta `owlboy/` antiga antes. Vale fazer uma cópia de segurança da pasta `user` antes de qualquer atualização.
+
+## ⚠️ Problemas conhecidos
+
+- **Algumas cenas rodam abaixo de 60 FPS.** A área da lava fica em cerca de 45 FPS; alguns momentos mais pesados podem cair mais.
+- **É uma beta: salve com frequência.** Se o jogo travar, o progresso desde o último save se perde. Nos testes houve travamentos com clocks de
+  GPU mais altos; o jogo agora usa clocks menores e não travou com eles nos nossos testes até agora, mas foram testes curtos e sessões longas ainda estão sendo testadas.
+- Só o PS Vita (portátil) foi testado. O PS TV, não.
+
+## 🎮 Controles
+
+| Vita | Faz o papel de |
+| --- | --- |
+| L / R | L2 / R2 |
+| Tocar na metade esquerda / direita da tela | L1 / R1 |
+
+Os ícones de botões do jogo foram redesenhados pixel a pixel no estilo original, para o Vita.
+
+## 🐞 Relatar problemas
+
+Se o jogo travar, fechar sozinho, o som ficar estranho, algo não funcionar como no original, ou a ferramenta der erro no seu computador:
+
+1. Abra uma nova issue com o modelo **[Bug report](../../issues/new/choose)**. Pode escrever em português ou inglês.
+2. Conte o que aconteceu, em que parte do jogo e como fazer acontecer de novo.
+3. Anexe `ux0:data/owlboy/log.txt` e `log-old.txt` (copie com o VitaShell) e, se puder, uma foto da tela (PS + Start).
+   Se o erro foi na ferramenta, anexe o registro que ela mostra.
+
+Lemos todos os relatos e corrigimos o que der o mais rápido possível.
+
+## 🙏 Créditos
+
+- **D-Pad Studio**, pelo *Owlboy*. Se você gosta do jogo, apoie comprando.
+- **ladxhd-vita**, de Maximilian Vogt: o tradutor e o runtime partem dele.
+- **vitaGL** e **vitaShaRK**, de Rinnegatamante.
+- **FNA**, **FNA3D**, **FAudio** e **Theorafile**, de Ethan Lee e colaboradores.
+- **VitaSDK** e a comunidade de homebrew do PS Vita.
+- A lista completa, com as licenças, está em [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Feito com ajuda de IA ([Claude Code](https://claude.com/claude-code), da Anthropic). Ivanderson Bordin dirige o trabalho e testa cada versão
+num PS Vita de verdade. Código sob a licença GNU GPL versão 3. Projeto não oficial, sem fins comerciais, sem ligação com a D-Pad Studio.

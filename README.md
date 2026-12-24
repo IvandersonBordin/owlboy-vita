@@ -5,46 +5,74 @@
 </p>
 
 <p align="center">
+  <a href="../../releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/IvandersonBordin/owlboy-vita?include_prereleases&label=download&color=6a5acd"></a>
   <img alt="Platform" src="https://img.shields.io/badge/platform-PS%20Vita-003791">
-  <img alt="Status" src="https://img.shields.io/badge/status-in%20development-orange">
-  <img alt="Download" src="https://img.shields.io/badge/download-not%20available%20yet-lightgrey">
+  <img alt="Status" src="https://img.shields.io/badge/status-beta-orange">
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-GPL--3.0-blue"></a>
 </p>
 
 <p align="center">
   <b>An unofficial native port of <i>Owlboy</i> to the PS Vita.</b><br>
   The game's C# code is translated to C++ and compiled for the console: no emulator.<br>
-  <a href="LEIA-ME-PT.md">🇧🇷 Leia em português</a>
+  <a href="GUIA-PT.md">🇧🇷 Guia em português</a>
 </p>
 
-> [!IMPORTANT]
-> **There is nothing to download yet.** This page only presents the project. The source code is private for now, and there is no release date.
+> [!NOTE]
+> **Beta.** It runs at 60 FPS in most scenes and has been played on a real PS Vita across many areas, but the whole game has not been
+> tested to the end yet. If something goes wrong on your console, please [report it](#-reporting-bugs) (English or Portuguese).
 
 <p align="center">
-  <img src="docs/media/jungle.png" alt="A jungle level" width="49%">
-  <img src="docs/media/temple.png" alt="The owl temple" width="49%">
-</p>
-<p align="center"><sub>Captured from the translated version running on a PC, the same code that is compiled for the Vita.</sub></p>
-
-<p align="center">
-  <img src="docs/media/vita-cliffs.png" alt="Flying between cliffs on a PS Vita, with L and R button hints" width="49%">
+  <img src="docs/media/vita-cliffs.png" alt="Flying between cliffs on a PS Vita" width="49%">
   <img src="docs/media/vita-sky.png" alt="A sky island at dusk on a PS Vita" width="49%">
 </p>
 <p align="center"><sub>Screenshots taken on a real PS Vita. The green number in the corner is the frame counter of a console plugin, not part of the game.</sub></p>
 
-## 📊 Status
+## 🚀 Quick start
 
-It runs on a real PS Vita and has been played for sessions of 10 to 15 minutes across several areas: the village, houses, the owl temple, caves, sky islands and night scenes.
+You need **your own copy of Owlboy from Steam** and a PS Vita with **HENkaku/Ensō**, VitaShell and **libshacccg.suprx** extracted.
+Nothing from the game is distributed here: you build the Vita version yourself, on your computer, with one click.
 
-| Area | State |
-| --- | --- |
-| Title screen and menus | ✅ Working |
-| Graphics | ✅ Drawn at the game's own 2x scale and smoothly scaled to the Vita's 960x544 screen, so it looks like the PC version |
-| Speed | 🟡 60 FPS in most scenes; 31 to 50 FPS with heavy effects (waterfalls, fog, night). Being optimised |
-| Loading | ✅ 1 to 4 seconds when changing areas (it used to take up to 10) |
-| Sound | ✅ Works; the sound files are read through a memory cache, with no late audio in the latest logs |
-| Controls | ✅ Mapped to the Vita, with the game's button hints redrawn in the Vita's style |
-| Stability | 🟡 After many area changes the game can run out of memory and close; the cause is being fixed |
-| Saving | ✅ Working on the console |
+### Before you start
+
+- **Game files.** The builder accepts the **Steam** edition of Owlboy, both the **Linux** and the **Windows** files (either one works on
+  either computer; the Windows files give the same program). If your files are different, it stops at the first step and shows which
+  files differ; nothing is built. The **GOG** edition has **not been verified yet**: it may be refused. Reports are welcome.
+- **Memory card space.** About **0.6 GB** on the Vita: the game data folder is about 510 MB and the installed `owlboy.vpk` is about 22 MB.
+  The VPK file itself can be deleted after installing. On the computer you need about 4 GB free while building.
+- **libshacccg.suprx** is Sony's shader compiler, which we cannot distribute. Many homebrew games need it, so you may already have it in
+  `ur0:data/libshacccg.suprx`. If not, the PS Vita homebrew guides at [vita.hacks.guide](https://vita.hacks.guide) explain how to extract it
+  from your own console.
+- **Clock plugins.** The game sets its own clocks (CPU 444 MHz, GPU 166 MHz). Overclocking plugins can override them and may crash the game;
+  if you see crashes, turn them off for Owlboy.
+
+### 1. Build the Vita version
+
+Download the builder for your computer from the **[latest release](../../releases/latest)**:
+
+| Your computer | Download | Then |
+| --- | --- | --- |
+| 🪟 **Windows** 10/11 (64-bit) | `OwlboyVitaBuilder-WINDOWS.zip` | extract it and double-click `OwlboyVitaBuilder.exe` |
+| 🐧 **Linux** (64-bit) | `OwlboyVitaBuilder-LINUX.tar.gz` | extract it and double-click (or run) `OwlboyVitaBuilder` |
+
+A window opens in Portuguese or English with three steps: **choose your Owlboy folder**, choose where to save the result, and click
+**Build my Vita game**.
+
+> [!TIP]
+> Windows may say it "protected your PC" because the program is not code-signed: click **More info**, then **Run anyway**.
+> The first build takes 20 to 60 minutes, downloads about 140 MB of free tools and needs about 4 GB of free disk space.
+
+### 2. Install on the Vita
+
+When the builder says it is done, it opens a folder with two things:
+
+1. **`owlboy.vpk`**: copy it to the Vita and install it with VitaShell (open the file, press ✕).
+2. **`owlboy/`**: copy the whole folder to `ux0:data/`.
+
+Open the **Owlboy** bubble on the LiveArea and play. These files contain your copy of the game: please do not share them.
+
+**Saves.** They are in `ux0:data/owlboy/user`, never in the files the builder makes. To update to a newer version, install the new
+`owlboy.vpk` and copy the new `owlboy/` folder over the old one, choosing "replace": the `user` folder (your saves) is kept. Do **not**
+delete the old `owlboy/` folder first. A backup copy of `user` is a good idea before any update.
 
 ## 🎮 Controls
 
@@ -55,38 +83,103 @@ The port uses the game's own PlayStation layout. The Vita has no L2/R2 or L1/R1,
 | L / R | L2 / R2 |
 | Touch the left / right half of the screen | L1 / R1 |
 
-The button hints in the game were redrawn pixel by pixel in the original style: **L** and **R** keys, a small touch screen for the touch actions, and **START** / **SELECT**.
+The button hints in the game were redrawn pixel by pixel in the original style for the Vita.
+
+## 📊 Status
+
+| Area | State |
+| --- | --- |
+| Graphics | ✅ Drawn at the game's 2x scale and smoothly scaled to the 960x544 screen, like the PC version |
+| Speed | ✅ 60 FPS in most scenes, including water, fog and night |
+| Loading | ✅ 1 to 4 seconds when changing areas |
+| Sound | ✅ Working |
+| Saving | ✅ Working |
+| Whole game | 🟡 Not played to the end on the console yet |
+
+### Known issues
+
+- **Some scenes run below 60 FPS.** The lava area runs at about 45 FPS; a few busy moments can dip lower.
+- **This is a beta: save often.** If the game crashes, progress since the last save is lost. Crashes were seen in testing at higher GPU
+  clocks; the game now uses lower ones and has not crashed at them in our tests so far, but those were short, and long sessions are still being tested.
+- Only the PS Vita (handheld) has been tested. The PS TV has not.
 
 ## ⚙️ How it works
 
-*Owlboy* is written in C# and normally runs on a .NET runtime, which is heavy for the Vita. This port translates the code ahead of time:
+1. The builder decompiles the game's C# from your own copy (`src/decomp`).
+2. A translator converts it to C++ (`src/cs2cpp`), with a few small source edits for the Vita (`src/port/edits`, which hold no game code).
+3. A runtime library supplies what the game expects from .NET (`src/runtime`), and the host layer talks to the Vita (`src/vita`).
+4. Everything is compiled for the Vita's ARM processor with VitaSDK, with graphics through FNA3D and vitaGL and sound through FAudio.
 
-1. A translator converts the game's C# code to C++.
-2. A small runtime library supplies what the game expects from .NET.
-3. The result is compiled for the Vita's ARM processor, with graphics through vitaGL and sound through FAudio.
+## 🐞 Reporting bugs
 
-On a PC, the translated version needs about 1.8 times fewer processor cycles than the original.
+If the game crashes, freezes, sounds wrong, or something does not behave like the original, or the builder fails on your computer:
 
-## ❓ Questions
+1. Open a new issue with the **[Bug report](../../issues/new/choose)** template. English or Portuguese are both fine.
+2. Say what happened, where in the game, and how to make it happen again.
+3. Attach `ux0:data/owlboy/log.txt` and `log-old.txt` (copy them with VitaShell) and, if you can, a screenshot (PS + Start).
+   If the builder failed, attach the log it shows instead.
 
-**Will I need to own the game?** Yes. Nothing from the game is distributed here, and any future version will require your own copy.
+We read every report and fix what we can as soon as possible.
 
-**When will it be released?** There is no date. The whole game has to be tested on the console first.
+## 🛠️ For developers
 
-**Can I see or use the code?** Not yet.
+<details>
+<summary><b>Builder details and command line</b></summary>
+
+The builder checks that your Owlboy folder is one of the supported Steam editions, Linux or Windows (by SHA-256 of `Owlboy.exe`, `FNA.dll`,
+the texture packs and, per edition, `GamedevUtility.dll` and `TimSort.dll` or `Steamworks.NET.dll` and `GalaxyCSharp.dll`). For the
+Windows files it also downloads, checked by SHA-256, the Mono class libraries that the Linux files ship (from MonoKickstart) and three
+NuGet libraries: the decompiler and the translator only read their metadata. It downloads a pinned [VitaSDK](https://vitasdk.org) with SDL2, a .NET runtime and Ninja, checked by
+SHA-256, plus this project's prebuilt kit (the Vita libraries and our PC tools, all built from source by the release workflow). Then it
+decompiles your copy, translates it to C++, compiles it for the Vita and prepares the data folder. Everything happens on your computer.
+
+Command line, without the window, on Linux and Windows (Python 3.9+):
+
+```sh
+python3 builder/build.py --game "/path/to/Owlboy" --out DIR [--cache DIR] [--jobs N]
+```
+
+It writes `DIR/owlboy.vpk` and `DIR/owlboy/`.
+
+The two downloads are produced by the GitHub Actions workflow [`builder.yml`](.github/workflows/builder.yml) (PyInstaller) when a version
+tag is pushed. They contain only this repository's code (GPL-3.0), never the game or anything derived from it.
+
+</details>
+
+<details>
+<summary><b>What is in this repository</b></summary>
+
+| Folder | What it is |
+| --- | --- |
+| `builder/` | The builder: window, command line and build pipeline |
+| `src/decomp/` | Decompiler front end (ICSharpCode.Decompiler) |
+| `src/cs2cpp/` | The C# to C++ translator (Roslyn) |
+| `src/port/edits/` | Small source edits for the Vita, located by hash: they hold no game code |
+| `src/runtime/` | The runtime library that supplies what the game expects from .NET |
+| `src/vita/` | The PS Vita host: start-up, graphics bridge to vitaGL, audio cache, timing |
+| `src/pack/` | Prepacks the game's textures into palette images for the Vita's GPU |
+| `tools/` | Kit and library build scripts, the patches applied to FNA3D and vitaGL, and `check_no_game_text.py` |
+
+The decompiled C#, the generated C++ and every binary built from them are derived from the commercial game: keep them local and never
+redistribute them.
+
+</details>
 
 ## 🤖 How this port is made
 
-This project is built with the help of AI. The code is written with an AI coding assistant ([Claude Code](https://claude.com/claude-code) by Anthropic). Ivanderson Bordin directs the work, decides what to build and tests the builds on a real PS Vita.
+This project is built with the help of AI. The code is written with an AI coding assistant ([Claude Code](https://claude.com/claude-code)
+by Anthropic). Ivanderson Bordin directs the work, decides what to build and tests every build on a real PS Vita.
 
 ## 🙏 Credits
 
 - **[D-Pad Studio](https://www.dpadstudio.com)** for *Owlboy*. If you like the game, please support them by buying it.
-- **ladxhd-vita**, by Maximilian Vogt, the project the translator and runtime are derived from.
-- **[FNA](https://fna-xna.github.io)**, **[vitaGL](https://github.com/Rinnegatamante/vitaGL)**, **[VitaSDK](https://vitasdk.org)** and the PS Vita homebrew community.
+- **ladxhd-vita** by Maximilian Vogt: the translator and the runtime start from it.
+- **[vitaGL](https://github.com/Rinnegatamante/vitaGL)** and **vitaShaRK** by Rinnegatamante.
+- **[FNA](https://fna-xna.github.io)**, **FNA3D**, **FAudio** and **Theorafile** by Ethan Lee and contributors.
+- **[VitaSDK](https://vitasdk.org)** and the PS Vita homebrew community.
+- The full list, with licences, is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-## 📜 Rights
+## 📜 Licence
 
-The text of this page is © 2026 Ivanderson Bordin, all rights reserved. No licence to copy, modify or redistribute it is granted.
-
-*Owlboy* and its trademarks belong to their owners. This project is unofficial and non-commercial, and is not affiliated with or endorsed by D-Pad Studio. The screenshots, including the cover, show the game's own artwork and logo, which belong to D-Pad Studio.
+The code of this project is licensed under the GNU GPL version 3 (see [LICENSE](LICENSE)). *Owlboy* and its trademarks belong to their
+owners. This project is unofficial and non-commercial, and is not affiliated with or endorsed by D-Pad Studio. No game files are included.

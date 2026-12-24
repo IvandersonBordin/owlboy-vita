@@ -1,0 +1,6 @@
+build/
+__pycache__/
+src/**/obj/
+src/**/bin/
+# The patches quote decompiled game code: local only, never committed.
+src/port/patches/
