@@ -24,6 +24,11 @@ jobs:
         shell: pwsh
         working-directory: builder
         run: python -m PyInstaller --noconfirm owlboybuilder.spec
+      - name: Check that the kit scripts' imports are in the exe
+        shell: pwsh
+        run: |
+          $list = pyi-archive_viewer -r -l builder/dist/OwlboyVitaBuilder.exe
+          if (-not ($list | Select-String -SimpleMatch "'__future__'")) { throw "__future__ is missing from the exe" }
       - name: Package
         shell: pwsh
         run: |

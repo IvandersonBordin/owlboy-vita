@@ -9,7 +9,7 @@ a = Analysis([str(here / "OwlboyVitaBuilder.py")],
              pathex=[str(here)],
              datas=[(str(here.parent / "tools" / "vita_icons.py"), "tools")],
              # the kit's scripts (link_vita.py, check_vpk.py, vita_icons.py) run inside this process and need these
-             hiddenimports=["build", "owlbuild.core", "owlbuild.gui", "owlbuild.strings", "owlbuild.pins", "owlbuild.art",
+             hiddenimports=["__future__", "build", "owlbuild.core", "owlbuild.gui", "owlbuild.strings", "owlbuild.pins", "owlbuild.art",
                             "argparse", "struct", "re", "zlib", "zipfile", "tarfile", "lzma", "hashlib", "subprocess", "shlex",
                             "xml.dom.minidom", "pathlib", "json", "collections", "dataclasses", "tempfile", "glob", "fnmatch", "binascii"],
              excludes=["numpy", "PIL", "matplotlib"])
